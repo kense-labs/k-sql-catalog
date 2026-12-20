@@ -1,6 +1,6 @@
 # k-sql-catalog
 
-K0618 · 元数据内省 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0618 · 元数据内省 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SQL 元数据内省目录，按 schema 注册不重复表与列计数，支持按 schema 过滤枚举表集合。
 
@@ -11,7 +11,7 @@ SQL 元数据内省目录，按 schema 注册不重复表与列计数，支持�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_catalog;`：
 
 ```sh
-k add kense-labs/k-sql-catalog --version "^0.1.0"
+k add kense-labs/k-sql-catalog --version "^0.1.1"
 k lock
 k audit
 ```
