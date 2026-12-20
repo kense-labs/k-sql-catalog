@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_catalog_core;
 
 import std;
 

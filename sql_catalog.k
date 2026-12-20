@@ -1,7 +1,7 @@
 namespace sql_catalog;
 
 import std;
-import .internal.core;
+import .internal.sql_catalog_core;
 
 struct Catalog {
     count:     i64     = 0,
@@ -26,7 +26,7 @@ fn catalog_diagnostic(rc: i64) -> const u8[:] {
 
 fn register_table(cat: Catalog&, sid: i64, tid: i64, cols: i64) -> bool {
     if sid <= 0 || tid <= 0 || cols <= 0 || cat.count >= 32 { return false; }
-    if core::has_table(cat.schema_id[..], cat.table_id[..], cat.count, sid, tid) { return false; }
+    if sql_catalog_core::has_table(cat.schema_id[..], cat.table_id[..], cat.count, sid, tid) { return false; }
     let i = cat.count;
     cat.schema_id[i] = sid;
     cat.table_id[i] = tid;
