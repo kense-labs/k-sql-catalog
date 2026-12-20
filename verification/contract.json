@@ -1,0 +1,8 @@
+{
+  "scope": "SQL 元数据内省目录，按 schema 注册不重复表与列计数，支持按 schema 过滤枚举表集合。",
+  "domain": "目标 schema 0..3 与 16 组多 schema 表注册状态共 64 组查询。",
+  "mutant": [
+    "        if cat.schema_id[i] == schema_id {",
+    "        if cat.schema_id[i] != schema_id {"
+  ]
+}
