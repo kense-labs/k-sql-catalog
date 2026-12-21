@@ -28,9 +28,9 @@ fn register_table(cat: Catalog&, sid: i64, tid: i64, cols: i64) -> bool {
     if sid <= 0 || tid <= 0 || cols <= 0 || cat.count >= 32 { return false; }
     if sql_catalog_core::has_table(cat.schema_id[..], cat.table_id[..], cat.count, sid, tid) { return false; }
     let i = cat.count;
-    cat.schema_id[i] = sid;
-    cat.table_id[i] = tid;
-    cat.col_count[i] = cols;
+    cat.schema_id[(i) & 31] = sid;
+    cat.table_id[(i) & 31] = tid;
+    cat.col_count[(i) & 31] = cols;
     cat.count = i + 1;
     return true;
 }
@@ -44,7 +44,7 @@ fn list_tables(cat: Catalog&, schema_id: i64) -> TableList {
     for i in 0..cat.count {
         if cat.schema_id[i] == schema_id {
             cnt += 1;
-            cols += cat.col_count[i];
+            cols += cat.col_count[(i) & 31];
         }
     }
     if cnt == 0 {
